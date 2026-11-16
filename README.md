@@ -2,6 +2,18 @@
 
 在 [X-AnyLabeling](https://github.com/CVHub520/X-AnyLabeling)（CVHub，GPL-3.0）v4.0.0-beta.7 上的整套视频标注改动。平滑和 AI 补齐的纯计算在 `xal_temporal` 里，不依赖界面和 GPU。界面上的全部行为在一份补丁里，对照的是该标签的 `label_widget.py`，见 [`integration/INTEGRATION.md`](integration/INTEGRATION.md) 和 [`docs/CUSTOM_VIDEO_FEATURES_CN.md`](docs/CUSTOM_VIDEO_FEATURES_CN.md)。
 
+## 下载即用：Windows NVIDIA 显卡免安装版
+
+不想自己打补丁、装环境，可以直接到 [Releases](https://github.com/xian96xx/xanylabeling-temporal-tools/releases/latest) 下载 `XAnyLabeling-AI-GPU-v1.0.0-win64-cuda128.7z` 的全部分卷（`.7z.001`、`.7z.002`……，共约 2.27 GB），放进同一个文件夹，用 7-Zip、Bandizip 或 WinRAR 打开 `.7z.001`，解压到短的英文路径（例如 `D:\XAnyLabeling-AI-GPU`），然后双击 `start.bat`。Windows 自带的解压不支持 7z 分卷。包里自带 Python 3.12、PyTorch 2.11（CUDA 12.8）和 SAM 2.1 Small 权重，不用安装，运行时不联网。
+
+使用条件：
+
+- Windows 10 / 11 64 位（只在 Windows 11 上实测）。
+- NVIDIA GTX 16 系列、RTX 20 系列或更新的显卡（PyTorch 只带 sm_75～sm_120）。GTX 10 系列及更老、AMD、Intel 显卡会退回 CPU，AI 补齐实测慢约 25 倍。只在 RTX 4060 Laptop 上实测过。
+- 建议 NVIDIA 驱动 570 或更新（实测 610.62）、显存 4 GB 及以上、内存 16 GB、可用硬盘 8 GB 以上。
+
+完整的使用条件、步骤和实测记录见 Release 页面和压缩包里的 `使用说明.txt`。
+
 补丁包含的行为：
 
 1. 同级文件夹导航（名称、复制、上一个/下一个、Alt+↑ / Alt+↓）
@@ -171,10 +183,12 @@ GitHub Actions（`.github/workflows/tests.yml`）在 Python 3.11 和 3.12 上跑
 
 - 本仓库 GPL-3.0。它从 X-AnyLabeling 的 GPL 代码延伸而来，请保留 `LICENSE`。
 - X-AnyLabeling：Wei Wang / CVHub，<https://github.com/CVHub520/X-AnyLabeling>，GPL-3.0。
-- SAM 2：Meta，Apache-2.0，<https://github.com/facebookresearch/sam2>。本仓库不包含其代码和权重。
+- SAM 2：Meta，Apache-2.0，<https://github.com/facebookresearch/sam2>。本仓库的 git 内容不包含其代码和权重；Releases 里的 Windows 免安装包附带 SAM 2 代码和 SAM 2.1 Small 权重，并按 Apache-2.0 附上许可证。
 - 评测序列来自 DAVIS 2017，见上文引用与 BSD / CC BY 4.0 说明。
 
 ## English
+
+A ready-to-run Windows build for NVIDIA GPUs is on the [Releases](https://github.com/xian96xx/xanylabeling-temporal-tools/releases/latest) page (`XAnyLabeling-AI-GPU-v1.0.0-win64-cuda128.7z.001`, `.7z.002`, ...). It bundles Python 3.12, PyTorch 2.11 (CUDA 12.8) and the SAM 2.1 Small checkpoint: download all volumes into one folder, extract `.7z.001` with 7-Zip, Bandizip or WinRAR to a short ASCII path, and run `start.bat`. Requirements: Windows 10/11 64-bit, a GTX 16 / RTX 20 series or newer NVIDIA GPU (older or non-NVIDIA GPUs fall back to CPU, about 25x slower), NVIDIA driver 570+ recommended, 4 GB+ VRAM, 16 GB RAM. Tested only on Windows 11 with an RTX 4060 Laptop GPU.
 
 The supported X-AnyLabeling integration is the full fork patch `integration/x-anylabeling-v4.0.0-beta.7-temporal.patch` against tag `v4.0.0-beta.7`, not a two-button stub. It includes sibling-folder navigation, main-window box line width, 80% zoom for every frame, interval smoothing, optional SAM 2.1 gap filling, missing-box inherit, N-frame box sync, per-video visibility checkboxes, delete-through-end, a space-to-pan hint, image and video classifier entries, and the window-title suffix. The video-classifier package is copied unchanged from upstream `v4.0.0-beta.8` because the fork imports it and beta.7 does not ship it. `xal_temporal` is the tested library for smoothing and tracking only.
 
